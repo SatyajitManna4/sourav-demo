@@ -1,4 +1,5 @@
-<?php namespace App\Model;
+<?php namespace App\Models;
+
     use CodeIgniter\Model;
     class EmployeeModel extends Model
     {

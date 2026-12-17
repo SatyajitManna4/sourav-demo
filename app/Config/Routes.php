@@ -1,10 +1,15 @@
 <?php
 
+use App\Controllers\EmployeeController;
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 // $routes->get('data','Home::prac');
 $routes->get('employee','EmployeeController::data');
+$routes->get('employee-add','EmployeeController::create');
+$routes->post('employee-store','EmployeeController::store');
+$routes->put('employee-edit','EmployeeController::edit');
+
 
 
