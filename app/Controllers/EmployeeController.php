@@ -36,5 +36,8 @@ class EmployeeController extends BaseController
         $employee->save($data);
         return redirect()->to(base_url('employee'));
     }
+
+
+    
 }
 ?>
