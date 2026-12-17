@@ -23,6 +23,7 @@
                             <th>PHONE</th>
                             <th>DESIGNATON</th>
                             <th>SALARY</th>
+                            <th>ACCESS_LEVEL</th>
                             <th>STATUS</th>
                             <th>CREATED_AT</th>
                             <th>ACTION</th>
@@ -32,17 +33,17 @@
                     <?php foreach($employee1 as $row): ?>
                         
                         <tr>
-                            <td>$row['id']</td>
-                            <td>$row['name']</td>
-                            <td>$row['email']</td>
-                            <td>$row['phone']</td>
-                            <td>$row['deignation']</td>
-                            <td>$row['salary']</td>
-                            <td>$row['access_level']</td>
-                            <td>$row['status']</td>
-                            <td>$row['created_at']</td>
+                            <td><?= $row['id']?></td>
+                            <td><?=  $row['name'] ?></td>
+                            <td><?=  $row['email'] ?></td>
+                            <td><?=  $row['phone'] ?></td>
+                            <td><?=  $row['deignation'] ?></td>
+                            <td><?=  $row['salary'] ?></td>
+                            <td><?=  $row['access_level'] ?></td>
+                            <td><?=  $row['status'] ?></td>
+                            <td><?=  $row['created_at'] ?></td>
                             <td>
-                                <button><a href="<?= site_url('employee-edit'.$row['id']) ?>">Edit</a></button>
+                                <button><a href="<?= site_url('employee-edit',$row['id']) ?>">Edit</a></button>
                                 <button><a href="">Delete</a></button>
                             </td>
                         </tr>

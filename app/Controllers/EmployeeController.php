@@ -36,5 +36,13 @@ class EmployeeController extends BaseController
         $employee->save($data);
         return redirect()->to(base_url('employee'));
     }
+
+    public function edit($id)
+    {
+        $employee= new EmployeeModel();
+        $data['employee'] = $employee->find($id);
+        return view('edit',$data);
+        
+    }
 }
 ?>

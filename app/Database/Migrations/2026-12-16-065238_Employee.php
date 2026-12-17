@@ -12,7 +12,8 @@ class Employee extends Migration
         $this->forge->addField([
             'id' => [
                 'type' => 'INT',
-                'Auto_increment' =>'true',
+                'unsigned'=> true,
+                'auto_increment' =>true,
 
 
             ],
