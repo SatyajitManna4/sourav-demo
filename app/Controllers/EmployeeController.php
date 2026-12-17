@@ -8,7 +8,6 @@ class EmployeeController extends BaseController
     public function data()
     {
         $employee = new EmployeeModel();
-<<<<<<< HEAD
         $data['employee1'] = $employee->findAll();
 
         return view('EmployeeView',$data);
@@ -37,12 +36,5 @@ class EmployeeController extends BaseController
         $employee->save($data);
         return redirect()->to(base_url('employee'));
     }
-=======
-        $data['employee'] = $employee->findAll();
-
-        return view('EmployeeModel',$data);
-    }
-
->>>>>>> d03ae9d05bfa2682e53a3ccc212146b995c9afb9
 }
 ?>
