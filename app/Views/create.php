@@ -3,167 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        .container
-        {
-            position: relative;
-            margin: auto;
-            text-align: center;
-            border: 2px solid black;
-            width: 60%;
-            height: 100%;
-            margin-top: 7rem;
-            background-color: antiquewhite;
-        }
-        .heading a
-        {
-            /* background-color: aquamarine; */
-            /* border: 2px solid black;    */
-            /* display: inline-block;
-            width: 50px;
-            height: 50px;
-            text-align: center; */
-        }
-        .heading h1{
-            text-transform: uppercase;
-        }
-        .body #input_field label
-        {
-            /* display: block;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column; */
-            /* border: 2px solid black; */
-            display: inline-block;
-            width: 150px;
-            /* margin-right: 100px; */
-            padding-left: 0px;
-            font-size: larger;
-            text-align: left;
-            font-size:20px;
-            text-transform: uppercase;
-
-
-        }
-        .body #input_field label input
-        {
-                /* display: inline-block;
-                height: 40px; */
-        }
-        .input1
-        {
-            width: 250px;
-            height: 40px;
-            /* background-color:antiquewhite ; */
-
-        }
-        .data
-        {
-            display: flex;
-            justify-content:center;
-            align-items: center;
-            margin: 2rem;
-           
-        }
-        .t_data{
-            border: 2px solid black;
-            border-collapse:collapse;
-        
-        }
-         #n1
-        {
-            width: 330px;
-        } 
-        #btn-submit
-        {
-            display: inline-block;
-            width: 100px;
-            height: 50px;
-            border-radius: 10px;
-            background-color:darkseagreen;
-            font-size: larger;
-            border: none;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            color: brown;
-        }
-        #btn-back
-        {
-            display: inline-block;
-            width: 100px;
-            height: 50px;
-            border-radius: 10px;
-            background-color:darkseagreen;
-            font-size: larger;
-            border: none;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            position: relative;
-            left: 70px;
-            bottom: 10px;
-            text-decoration: none;
-
-
-        }
-        #btn a
-        {
-            text-decoration: none;
-        }
-        /* #btn-submit:hover
-        {
-            background-color: darkgreen;
-        } */
-       
-    
-    </style>
+    <title>Add Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-         <div class="container">
-            <div class="heading">
-                
-                <h1>Enter Employee Details</h1>
-                <br>
-                
-            </div>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 700px;">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-4">Enter Employee Details</h3>
 
-            <div class="body">
+                <?php if (session()->getFlashdata('error_popup')): ?>
+                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('error_popup')) ?></div>
+                <?php endif; ?>
+
                 <form action="<?= base_url('employee-store') ?>" method="post">
                     <?= csrf_field() ?>
-                <label  id="n1">Name</label><br>
-                <input type="text"  name="name" placeholder="Enter Name" required>
-                <br>
-                <label>Email</label><br>
-                <input type="email" name="email" placeholder="Enter Email" required>
-                <br>
-                <label>Phone No</label><br>
-                <input type="number" name="phone" maxlength="10" >
-                <br>
-                <label>Designation</label><br>
-                <input type="text" name="deignation" required>
-                <br>
 
-                <label>Salary</label><br>
-                <input type="number" name="salary" required>
-                <br>
-                <label id="access1">Access_level</label><br>
-                <!-- <input type="text" name="access_level"> -->
-                 <select name="access_level" id="">
-                    <option value="admin">ADMIN</option>
-                    <option value="manager">MANAGER</option>
-                    <option value="employee">EMPLOYEE</option>
-                 </select>
-                 <br>
-                <label>Status</label><br>
-                <select name="status" id="">
-                    <option value="active">ACTIVE</option>
-                    <option value="inactive">INACTIVE</option>
-                 </select>
-                <br>
-                <button id="btn-submit" type="submit">Save Data</button>
-                <button id="btn-back"><a href="<?= base_url('employee') ?>">Go Back</a></button>
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <input type="text" class="form-control" name="name" value="<?= esc(old('name')) ?>" placeholder="Name" aria-label="Name" required>
+                        </div>
+                        <div class="col">
+                            <input type="email" class="form-control" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" aria-label="Email" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <input type="tel" class="form-control" name="phone" value="<?= esc(old('phone')) ?>" placeholder="Phone No" aria-label="Phone No" maxlength="10" required>
+                        </div>
+                        <div class="col">
+                            <input type="text" class="form-control" name="deignation" value="<?= esc(old('deignation')) ?>" placeholder="Designation" aria-label="Designation" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <input type="number" class="form-control" name="salary" value="<?= esc(old('salary')) ?>" placeholder="Salary" aria-label="Salary" required>
+                        </div>
+                        <div class="col">
+                            <select name="access_level" class="form-select" aria-label="Access level">
+                                <option value="admin" <?= old('access_level') === 'admin' ? 'selected' : '' ?>>Admin</option>
+                                <option value="manager" <?= old('access_level') === 'manager' ? 'selected' : '' ?>>Manager</option>
+                                <option value="employee" <?= old('access_level') === 'employee' ? 'selected' : '' ?>>Employee</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <select name="status" class="form-select" aria-label="Status">
+                                <option value="active" <?= old('status') === 'active' ? 'selected' : '' ?>>Active</option>
+                                <option value="inactive" <?= old('status') === 'inactive' ? 'selected' : '' ?>>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Data</button>
+                        <a href="<?= base_url('employee') ?>" class="btn btn-secondary">Go Back</a>
+                    </div>
                 </form>
             </div>
         </div>
+    </div>
 </body>
 </html>
