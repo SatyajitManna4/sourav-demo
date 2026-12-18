@@ -25,7 +25,7 @@ class Employee extends Migration
             'email'=>[
                 'type'=>'varchar',
                 'constraint'=>150,
-                'unique' =>'true',
+                'unique' =>true,
             ],
             'phone'=>[
                 'type'=>'varchar',
