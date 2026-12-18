@@ -36,18 +36,39 @@
            
         }
         .t_data,th,td{
-            border: 2px solid black;
+            border: 2px solid #cccccc;
             border-collapse:collapse;
             padding: 12px 16px;
         
         }
-        .edit
+
+        #edit1
         {
-            background-color: green;
+            display: block;
+            width: 50px;
+            height: 20px;
+            text-align: center;
         }
-        #delete
+        #edit2
         {
+            display: inline-block;
+            background-color:#32CD32;
+            height: 25px;
+            width: 50px;
+            border: 2px solid black;
+            text-decoration: none;
+            
+        }
+
+        #delete2
+        {
+            display: inline-block;
             background-color: red;
+            height: 25px;
+            width: 50px;
+            border: 2px solid black;
+             text-decoration: none;
+             
         }
         
 
@@ -72,6 +93,12 @@
                     if(session()->getFlashdata('delete_status'))
                         {
                             echo "<h2 style='color : red'>".session()->getFlashdata('delete_status')."</h2>";
+                        }
+            ?>
+            <?php
+                    if(session()->getFlashdata('error_popup'))
+                        {
+                            echo "<h2 style='color : red'>".session()->getFlashdata('error_popup')."</h2>";
                         }
             ?>
             <h1>Employee Details</h1>
@@ -110,8 +137,12 @@
                             <td><?=  $row['status'] ?></td>
                             <td><?=  $row['created_at'] ?></td>
                             <td>
-                                <button class="edit"><a href="<?= site_url('employee-edit/'.$row['id']) ?>">Edit</a></button>
-                                <button id="delete" onclick="return confirm('Are You Sure to Delete this record')"><a href="<?= site_url('employee-delete/'.$row['id']) ?>">Delete</a></button>
+                                <!-- <button id="edit1"></button> -->
+                                <a id="edit2" href="<?= site_url('employee-edit/'.$row['id']) ?>">Edit</a>
+                                <!-- <button id="delete1">
+                                    
+                                </button> -->
+                                <a  id="delete2" onclick="return confirm('Are You Sure to Delete this record')"  href="<?= site_url('employee-delete/'.$row['id']) ?>">Delete</a>
                             </td>
                         </tr>
                         <?php endforeach;?>

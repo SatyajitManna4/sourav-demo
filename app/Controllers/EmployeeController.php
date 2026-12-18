@@ -21,17 +21,52 @@ class EmployeeController extends BaseController
     public function store()
     {
          $rules = [
+            'name' => [
+                'rules'  => 'required|alpha_space|min_length[3]|max_length[100]',
+                'errors' => [
+                    'required'    => 'Employee name is required!',
+                    'alpha_space' => 'Name can only contain letters and spaces!',
+                    'min_length'  => 'Name must be at least 3 characters long!',
+                            ]
+                    ],
             'email' => [
                 'rules'  => 'required|valid_email|is_unique[employee.email]',
                 'errors' => [
+                    'required'    => 'email is required!',
                     'is_unique' => 'This email is already used!'
                 ]
-            ]
+            ],
+
+              'phone' => [
+                'rules'  => 'required|numeric|exact_length[10]|is_unique[employee.phone]',
+                'errors' => [
+                    'required'     => 'Phone number is required!',
+                    'numeric'      => 'Phone number must contain only digits!',
+                    'exact_length' => 'Phone number must be exactly 10 digits!',
+                    'is_unique'    => 'This phone number is already registered!',
+        ]
+    ]
+
+
         ];
 
         if (!$this->validate($rules)) {
             
             $errorMsg = $this->validator->getError('email');
+            
+            return redirect()->back()->withInput()->with('error_popup', $errorMsg);
+        }
+
+        if (!$this->validate($rules)) {
+            
+            $errorMsg = $this->validator->getError('name');
+            
+            return redirect()->back()->withInput()->with('error_popup', $errorMsg);
+        }
+
+        if (!$this->validate($rules)) {
+            
+            $errorMsg = $this->validator->getError('phone');
             
             return redirect()->back()->withInput()->with('error_popup', $errorMsg);
         }
@@ -78,7 +113,7 @@ class EmployeeController extends BaseController
             // 'access_level',
         ];
 
-            $employee->update($data);
+            $employee->update($id,$data);
             return redirect()->to(base_url('employee'))->with('update_status','Employee data updated successfully');
 
 
