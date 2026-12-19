@@ -19,7 +19,7 @@
             font-weight: bold;
             margin: 0.67em 0;
         }
-        .heading a {
+        /* .heading a {
             display: inline-block;
             background-color: aquamarine;
             border: 2px solid black;
@@ -27,7 +27,7 @@
             text-decoration: none;
             font-size: medium;
             color: #0000ee;
-        }
+        } */
         .form-box {
             max-width: 700px;
             margin: 2rem auto 0 auto;
@@ -44,7 +44,7 @@
             border-collapse: collapse;
             padding: 12px 16px;
         }
-        #edit2 {
+        /* #edit2 {
             display: inline-block;
             box-sizing: content-box;
             background-color: #32CD32;
@@ -54,8 +54,8 @@
             text-decoration: none;
             color: #0000ee;
             line-height: 25px;
-        }
-        #delete2 {
+        } */
+        /* #delete2 {
             display: inline-block;
             box-sizing: content-box;
             background-color: red;
@@ -65,7 +65,7 @@
             text-decoration: none;
             color: #0000ee;
             line-height: 25px;
-        }
+        } */
     </style>
 </head>
 <body>
@@ -94,14 +94,14 @@
             <h1>Employee Details</h1>
             <br>
 
-            <a href="<?= site_url('employee-add') ?>">Add Employee</a>
+            <a href="<?= site_url('employee-add') ?>" class="btn btn-primary">Add Employee</a>
         </div>
 
               
 
         <div class="data">
-            <table class="t_data">
-                <thead>
+            <!-- <table class="t_data">
+                <thead class="thead-light">
                     <tr>
                         <th>ID</th>
                         <th>NAME</th>
@@ -128,14 +128,51 @@
                         <td><?= esc($row['status']) ?></td>
                         <td><?= esc($row['created_at']) ?></td>
                         <td>
-                            <a id="edit2" href="<?= site_url('employee-edit/' . $row['id']) ?>">Edit</a>
-                            <a id="delete2" onclick="return confirm('Are You Sure to Delete this record')" href="<?= site_url('employee-delete/' . $row['id']) ?>">Delete</a>
+                            <a id="edit2" href="<?= site_url('employee-edit/' . $row['id']) ?>" class="btn btn-success">Edit</a>
+                            <a id="delete2" onclick="return confirm('Are You Sure to Delete this record')" href="<?= site_url('employee-delete/' . $row['id']) ?>" class="btn btn-danger">Delete</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
             </table>
-        </div>
+            
+        </div> -->
+
+            <div class="border rounded-3 overflow-auto">
+                <table class="table table-striped mb-0">
+                <thead class="thead-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>DESIGNATON</th>
+                        <th>SALARY</th>
+                        <th>ACCESS_LEVEL</th>
+                        <th>STATUS</th>
+                        <th>CREATED_AT</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                    <?php foreach ($employee1 as $row): ?>
+                    <tr>
+                        <td><?= esc($row['id']) ?></td>
+                        <td><?= esc($row['name']) ?></td>
+                        <td><?= esc($row['email']) ?></td>
+                        <td><?= esc($row['phone']) ?></td>
+                        <td><?= esc($row['deignation']) ?></td>
+                        <td><?= esc($row['salary']) ?></td>
+                        <td><?= esc($row['access_level']) ?></td>
+                        <td><?= esc($row['status']) ?></td>
+                        <td><?= esc($row['created_at']) ?></td>
+                        <td>
+                            <a id="edit2" href="<?= site_url('employee-edit/' . $row['id']) ?>" class="btn btn-success">Edit</a>
+                            <a id="delete2" onclick="return confirm('Are You Sure to Delete this record')" href="<?= site_url('employee-delete/' . $row['id']) ?>" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+  </table>
     </div>
 </body>
 </html>
