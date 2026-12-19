@@ -100,43 +100,6 @@
               
 
         <div class="data">
-            <!-- <table class="t_data">
-                <thead class="thead-light">
-                    <tr>
-                        <th>ID</th>
-                        <th>NAME</th>
-                        <th>EMAIL</th>
-                        <th>PHONE</th>
-                        <th>DESIGNATON</th>
-                        <th>SALARY</th>
-                        <th>ACCESS_LEVEL</th>
-                        <th>STATUS</th>
-                        <th>CREATED_AT</th>
-                        <th>ACTION</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <?php foreach ($employee1 as $row): ?>
-                    <tr>
-                        <td><?= esc($row['id']) ?></td>
-                        <td><?= esc($row['name']) ?></td>
-                        <td><?= esc($row['email']) ?></td>
-                        <td><?= esc($row['phone']) ?></td>
-                        <td><?= esc($row['deignation']) ?></td>
-                        <td><?= esc($row['salary']) ?></td>
-                        <td><?= esc($row['access_level']) ?></td>
-                        <td><?= esc($row['status']) ?></td>
-                        <td><?= esc($row['created_at']) ?></td>
-                        <td>
-                            <a id="edit2" href="<?= site_url('employee-edit/' . $row['id']) ?>" class="btn btn-success">Edit</a>
-                            <a id="delete2" onclick="return confirm('Are You Sure to Delete this record')" href="<?= site_url('employee-delete/' . $row['id']) ?>" class="btn btn-danger">Delete</a>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-                </tbody>
-            </table>
-            
-        </div> -->
 
             <div class="border rounded-3 overflow-auto">
                 <table class="table table-striped mb-0">
@@ -151,6 +114,7 @@
                         <th>ACCESS_LEVEL</th>
                         <th>STATUS</th>
                         <th>CREATED_AT</th>
+                        <th>UPDATED_AT</th>
                         <th>ACTION</th>
                     </tr>
                 </thead>
@@ -165,6 +129,7 @@
                         <td><?= esc($row['access_level']) ?></td>
                         <td><?= esc($row['status']) ?></td>
                         <td><?= esc($row['created_at']) ?></td>
+                        <td><?= esc($row['updated_at']) ?></td>
                         <td>
                             <a id="edit2" href="<?= site_url('employee-edit/' . $row['id']) ?>" class="btn btn-success">Edit</a>
                             <a id="delete2" onclick="return confirm('Are You Sure to Delete this record')" href="<?= site_url('employee-delete/' . $row['id']) ?>" class="btn btn-danger">Delete</a>

@@ -38,12 +38,14 @@ class EmployeeController extends BaseController
             ],
 
               'phone' => [
-                'rules'  => 'required|numeric|exact_length[10]|is_unique[employee.phone]',
+                'rules'  => 'required|numeric|min_length[10]|max_length[10]|is_unique[employee.phone]',
                 'errors' => [
                     'required'     => 'Phone number is required!',
                     'numeric'      => 'Phone number must contain only digits!',
-                    'exact_length' => 'Phone number must be exactly 10 digits!',
+                    // 'exact_length' => 'Phone number must be exactly 10 digits!',
                     'is_unique'    => 'This phone number is already registered!',
+                    'min_length' => 'phone no should be exact 10 digit ',
+                    'max_length' => 'phone no should be exact 10 digit ',
         ]
     ]
 
@@ -123,6 +125,7 @@ class EmployeeController extends BaseController
     {
         $employee= new EmployeeModel();
         $employee->delete($id);
+        $employee->update($id,['status'=>'inactive']);
         return redirect()->to(base_url('employee'))->with('delete_status','Data Deleted Successfully');
     }
 }

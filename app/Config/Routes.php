@@ -4,7 +4,7 @@ use App\Controllers\EmployeeController;
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-// $routes->get('/', 'Home::index');
+$routes->get('/', 'EmployeeController::data');
 // $routes->get('data','Home::prac');
 $routes->get('employee','EmployeeController::data');
 $routes->get('employee-add','EmployeeController::create');
