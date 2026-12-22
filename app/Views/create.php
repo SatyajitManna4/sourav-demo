@@ -48,8 +48,15 @@
                                 <div class="invalid-feedback"><?= esc($errors['phone']) ?></div>
                             <?php endif; ?>
                         </div>
-                        <div class="col">
+                        <!-- <div class="col">
                             <input type="text" class="form-control" name="deignation" value="<?= esc(old('deignation')) ?>" placeholder="Designation" aria-label="Designation" required>
+                        </div> -->
+                         <div class="col">
+                            <select name="deignation" class="form-select" aria-label="Access level">
+                                <option value="Developer" <?= old('deignation') === 'developer' ? 'selected' : '' ?>>Developer</option>
+                                <option value="Manager" <?= old('deigation') === 'manager' ? 'selected' : '' ?>>Manager</option>
+                                <option value="HR" <?= old('deignation') === 'HR' ? 'selected' : '' ?>>HR</option>
+                            </select>
                         </div>
                     </div>
 

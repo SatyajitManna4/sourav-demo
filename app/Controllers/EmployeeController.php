@@ -22,6 +22,76 @@ class EmployeeController extends BaseController
     {
          $rules = [
             'name' => [
+                'rules'  => 'required|alpha_space|min_length[1]|max_length[100]',
+                'errors' => [
+                    'required'    => 'Employee name is required!',
+                    'alpha_space' => 'Name can only contain letters and spaces!',
+                    'min_length'  => 'Name must be at least 1 characters long!',
+                            ]
+                    ],
+            'email' => [
+                'rules'  => 'required|valid_email|is_unique[employee.email]',
+                'errors' => [
+                    'required'    => 'email is required!',
+                    'valid_email' => 'Please enter a valid email address!',
+                    'is_unique'   => 'This email is already used!'
+                ]
+            ],
+
+            'phone' => [
+                'rules'  => 'required|numeric|min_length[10]|max_length[10]|is_unique[employee.phone]',
+                'errors' => [
+                    'required'   => 'Phone number is required!',
+                    'numeric'    => 'Phone number must contain only digits!',
+                    'exact_length' => 'Phone number must be exactly 10 digits!',
+                    'is_unique'  => 'This phone number is already registered!',
+                    'min_length' => 'phone no should be exact 10 digit',
+                    'max_length' => 'phone no should be exact 10 digit',
+                ]
+            ],
+
+            'status' => 'required|in_list[active,inactive]',
+            'salary' => 'required|decimal|greater_than[0]',
+            'deignation' => 'required|in_list[Developer,Manager,HR]',
+         ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $employee = new EmployeeModel();
+        $raw_salary = $this->request->getPost('salary');
+        $formatted_salary = round((float) $raw_salary , 2);
+
+        $data =[
+            'name'=>$this->request->getPost('name'),
+            'email'=>$this->request->getPost('email'),
+            'phone'=>$this->request->getPost('phone'),
+            'deignation'=>$this->request->getPost('deignation'),
+            'salary'=>$formatted_salary,
+            'access_level'=>$this->request->getPost('access_level'),
+            'status'=>$this->request->getPost('status'),
+            'created_at'=>$this->request->getPost('created_at'),
+           
+            // 'access_level',
+        ];
+        $employee->save($data);
+        return redirect()->to(base_url('employee'))->with('status','Employee added successfully');
+    }
+
+    public function edit($id)
+    {
+        
+
+        $employee= new EmployeeModel();
+        $data['employee'] = $employee->find($id);
+        return view('edit',$data);
+
+    }
+    public function update($id)
+    {
+        $rules = [
+            'name' => [
                 'rules'  => 'required|alpha_space|min_length[3]|max_length[100]',
                 'errors' => [
                     'required'    => 'Employee name is required!',
@@ -48,39 +118,16 @@ class EmployeeController extends BaseController
                     'min_length' => 'phone no should be exact 10 digit',
                     'max_length' => 'phone no should be exact 10 digit',
                 ]
-            ]
+            ],
+
+            'status' => 'required|in_list[active,inactive]',
+            // 'salary' => ''
         ];
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $employee = new EmployeeModel();
-        $data =[
-            'name'=>$this->request->getPost('name'),
-            'email'=>$this->request->getPost('email'),
-            'phone'=>$this->request->getPost('phone'),
-            'deignation'=>$this->request->getPost('deignation'),
-            'salary'=>$this->request->getPost('salary'),
-            'access_level'=>$this->request->getPost('access_level'),
-            'status'=>$this->request->getPost('status'),
-            'created_at'=>$this->request->getPost('created_at'),
-           
-            // 'access_level',
-        ];
-        $employee->save($data);
-        return redirect()->to(base_url('employee'))->with('status','Employee added successfully');
-    }
-
-    public function edit($id)
-    {
-        $employee= new EmployeeModel();
-        $data['employee'] = $employee->find($id);
-        return view('edit',$data);
-
-    }
-    public function update($id)
-    {
         $employee= new EmployeeModel();
         $employee->find($id);
 

@@ -12,8 +12,15 @@
             <div class="card-body p-4">
                 <h3 class="mb-4">Update Employee Details</h3>
 
-                <?php if (session()->getFlashdata('status')): ?>
-                    <div class="alert alert-success"><?= esc(session()->getFlashdata('status')) ?></div>
+                <?php $errors = session()->getFlashdata('errors') ?? []; ?>
+                <?php if (! empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= esc($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
                 <?php endif; ?>
 
                 <form action="<?= base_url('employee-update/' . $employee['id']) ?>" method="post">
@@ -22,15 +29,24 @@
                     <div class="row g-3 mb-3">
                         <div class="col">
                             <input type="text" class="form-control" name="name" value="<?= esc($employee['name']) ?>" placeholder="Name" aria-label="Name" required>
+                            <?php if (isset($errors['name'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['name']) ?></div>
+                            <?php endif; ?>
                         </div>
                         <div class="col">
                             <input type="email" class="form-control" name="email" value="<?= esc($employee['email']) ?>" placeholder="Email" aria-label="Email" required>
+                            <?php if (isset($errors['email'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col">
                             <input type="tel" class="form-control" name="phone" value="<?= esc($employee['phone']) ?>" placeholder="Phone No" aria-label="Phone No" maxlength="10" required>
+                            <?php if (isset($errors['phone'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['phone']) ?></div>
+                            <?php endif; ?>
                         </div>
                         <div class="col">
                             <input type="text" class="form-control" name="deignation" value="<?= esc($employee['deignation']) ?>" placeholder="Designation" aria-label="Designation" required>
@@ -39,7 +55,7 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="number" class="form-control" name="salary" value="<?= esc($employee['salary']) ?>" placeholder="Salary" aria-label="Salary" required>
+                            <input type="number" min="0" step="any" inputmode="decimal" class="form-control" name="salary" value="<?= esc($employee['salary']) ?>" placeholder="Salary" aria-label="Salary" required>
                         </div>
                         <div class="col">
                             <select name="access_level" class="form-select" aria-label="Access level">
