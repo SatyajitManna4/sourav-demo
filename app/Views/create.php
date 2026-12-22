@@ -48,21 +48,25 @@
                                 <div class="invalid-feedback"><?= esc($errors['phone']) ?></div>
                             <?php endif; ?>
                         </div>
-                        <!-- <div class="col">
-                            <input type="text" class="form-control" name="deignation" value="<?= esc(old('deignation')) ?>" placeholder="Designation" aria-label="Designation" required>
-                        </div> -->
+        
                          <div class="col">
                             <select name="deignation" class="form-select" aria-label="Access level">
-                                <option value="Developer" <?= old('deignation') === 'developer' ? 'selected' : '' ?>>Developer</option>
                                 <option value="Manager" <?= old('deigation') === 'manager' ? 'selected' : '' ?>>Manager</option>
                                 <option value="HR" <?= old('deignation') === 'HR' ? 'selected' : '' ?>>HR</option>
+                                <option value="Junior Developer" <?= old('deignation') === 'Junior Developer' ? 'selected' : '' ?>>Junior Developer</option>
+                                <option value="Tester" <?= old('deignation') === 'Tester' ? 'selected' : '' ?>>Tester</option>
+                                <option value="Team Lead" <?= old('deignation') === 'Team Lead' ? 'selected' : '' ?>>Team Lead</option>
+                                <option value="Senior Developer" <?= old('deignation') === 'Senior Developer' ? 'selected' : '' ?>>Senior Developer</option>
+
+                                <option value="Intern" <?= old('deignation') === 'Intern' ? 'selected' : '' ?>>Intern</option>
+
                             </select>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="number" class="form-control" name="salary" value="<?= esc(old('salary')) ?>" placeholder="Salary" aria-label="Salary" required>
+                            <input type="number" class="form-control" min="0" step="any" inputmode="decimal" name="salary" value="<?= esc(old('salary')) ?>" placeholder="Salary" aria-label="Salary" required>
                         </div>
                         <div class="col">
                             <select name="access_level" class="form-select" aria-label="Access level">

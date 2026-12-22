@@ -12,8 +12,8 @@ class ChangesEmployee extends Migration
         $field =[
             'deignation'=>[
                 'type'=>'enum',
-                'constraint'=>['Manager','HR','Developer'],
-                'default' => 'developer',
+                'constraint'=>['Manager','HR','Junior Developer','Tester','Team Lead','Senior Developer'],
+                'default' => 'Junior Developer',
                 'null' => false,
             ]
         ];

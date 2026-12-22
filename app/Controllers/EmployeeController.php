@@ -39,12 +39,11 @@ class EmployeeController extends BaseController
             ],
 
             'phone' => [
-                'rules'  => 'required|numeric|min_length[10]|max_length[10]|is_unique[employee.phone]',
+                'rules'  => 'required|numeric|min_length[10]|max_length[10]',
                 'errors' => [
                     'required'   => 'Phone number is required!',
                     'numeric'    => 'Phone number must contain only digits!',
                     'exact_length' => 'Phone number must be exactly 10 digits!',
-                    'is_unique'  => 'This phone number is already registered!',
                     'min_length' => 'phone no should be exact 10 digit',
                     'max_length' => 'phone no should be exact 10 digit',
                 ]
@@ -52,7 +51,9 @@ class EmployeeController extends BaseController
 
             'status' => 'required|in_list[active,inactive]',
             'salary' => 'required|decimal|greater_than[0]',
-            'deignation' => 'required|in_list[Developer,Manager,HR]',
+            'deignation' => 'required|in_list[Manager,HR,Junior Developer,Tester,Team Lead,Senior Developer,Intern]',
+            'access_level' => 'required|in_list[admin,manager,employee]',
+            
          ];
 
         if (!$this->validate($rules)) {
@@ -61,7 +62,9 @@ class EmployeeController extends BaseController
 
         $employee = new EmployeeModel();
         $raw_salary = $this->request->getPost('salary');
-        $formatted_salary = round((float) $raw_salary , 2);
+        // $formatted_salary = round((float) $raw_salary , 2);
+        $formatted_salary = number_format((float)$raw_salary, 2 , '.' , '');
+
 
         $data =[
             'name'=>$this->request->getPost('name'),
@@ -100,7 +103,7 @@ class EmployeeController extends BaseController
                             ]
                     ],
             'email' => [
-                'rules'  => 'required|valid_email|is_unique[employee.email]',
+                'rules'  => 'required|valid_email',
                 'errors' => [
                     'required'    => 'email is required!',
                     'valid_email' => 'Please enter a valid email address!',
@@ -109,12 +112,11 @@ class EmployeeController extends BaseController
             ],
 
             'phone' => [
-                'rules'  => 'required|numeric|min_length[10]|max_length[10]|is_unique[employee.phone]',
+                'rules'  => 'required|numeric|min_length[10]|max_length[10]',
                 'errors' => [
                     'required'   => 'Phone number is required!',
                     'numeric'    => 'Phone number must contain only digits!',
                     'exact_length' => 'Phone number must be exactly 10 digits!',
-                    'is_unique'  => 'This phone number is already registered!',
                     'min_length' => 'phone no should be exact 10 digit',
                     'max_length' => 'phone no should be exact 10 digit',
                 ]
@@ -122,6 +124,10 @@ class EmployeeController extends BaseController
 
             'status' => 'required|in_list[active,inactive]',
             // 'salary' => ''
+            'salary' => 'required|decimal|greater_than[0]',
+            'deignation' =>'required|in_list[Manager,HR,Junior Developer,Tester,Team Lead,Senior Developer,Intern]',
+            'access_level' => 'required|in_list[admin,manager,employee]',
+            //'admin','manager','employee'
         ];
 
         if (!$this->validate($rules)) {
@@ -130,13 +136,16 @@ class EmployeeController extends BaseController
 
         $employee= new EmployeeModel();
         $employee->find($id);
+         $raw_salary = $this->request->getPost('salary');
+        // $formatted_salary = round((float) $raw_salary , 2);
+        $formatted_salary = number_format((float)$raw_salary, 2 , '.' , '');
 
         $data =[
             'name'=>$this->request->getPost('name'),
             'email'=>$this->request->getPost('email'),
             'phone'=>$this->request->getPost('phone'),
             'deignation'=>$this->request->getPost('deignation'),
-            'salary'=>$this->request->getPost('salary'),
+            'salary'=>$formatted_salary,
             'access_level'=>$this->request->getPost('access_level'),
             'status'=>$this->request->getPost('status'),
             'created_at'=>$this->request->getPost('created_at'),

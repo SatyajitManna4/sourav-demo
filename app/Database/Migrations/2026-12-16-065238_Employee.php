@@ -36,8 +36,8 @@ class Employee extends Migration
                 'constraint'=>100,
             ],
             'salary' =>[
-                'type'=>'decimal',
-                'constraint'=>10,2,
+                'type'=>'DECIMAL',
+                'constraint'=>'10,2',
             ],
             'access_level'=>[
                 'type'=>'enum',

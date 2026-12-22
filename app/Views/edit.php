@@ -49,7 +49,17 @@
                             <?php endif; ?>
                         </div>
                         <div class="col">
-                            <input type="text" class="form-control" name="deignation" value="<?= esc($employee['deignation']) ?>" placeholder="Designation" aria-label="Designation" required>
+                            <select name="deignation" class="form-select" aria-label="Access level">
+                                <option value="Manager" <?= old('deigation') === 'manager' ? 'selected' : '' ?>>Manager</option>
+                                <option value="HR" <?= old('deignation') === 'HR' ? 'selected' : '' ?>>HR</option>
+                                <option value="Junior Developer" <?= old('deignation') === 'Junior Developer' ? 'selected' : '' ?>>Junior Developer</option>
+                                <option value="Tester" <?= old('deignation') === 'Tester' ? 'selected' : '' ?>>Tester</option>
+                                <option value="Team Lead" <?= old('deignation') === 'Team Lead' ? 'selected' : '' ?>>Team Lead</option>
+                                <option value="Senior Developer" <?= old('deignation') === 'Senior Developer' ? 'selected' : '' ?>>Senior Developer</option>
+
+                                <option value="Intern" <?= old('deignation') === 'Intern' ? 'selected' : '' ?>>Intern</option>
+
+                            </select>
                         </div>
                     </div>
 
