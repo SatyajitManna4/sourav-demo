@@ -33,44 +33,26 @@ class EmployeeController extends BaseController
                 'rules'  => 'required|valid_email|is_unique[employee.email]',
                 'errors' => [
                     'required'    => 'email is required!',
-                    'is_unique' => 'This email is already used!'
+                    'valid_email' => 'Please enter a valid email address!',
+                    'is_unique'   => 'This email is already used!'
                 ]
             ],
 
-              'phone' => [
+            'phone' => [
                 'rules'  => 'required|numeric|min_length[10]|max_length[10]|is_unique[employee.phone]',
                 'errors' => [
-                    'required'     => 'Phone number is required!',
-                    'numeric'      => 'Phone number must contain only digits!',
-                    // 'exact_length' => 'Phone number must be exactly 10 digits!',
-                    'is_unique'    => 'This phone number is already registered!',
-                    'min_length' => 'phone no should be exact 10 digit ',
-                    'max_length' => 'phone no should be exact 10 digit ',
-        ]
-    ]
-
-
+                    'required'   => 'Phone number is required!',
+                    'numeric'    => 'Phone number must contain only digits!',
+                    'exact_length' => 'Phone number must be exactly 10 digits!',
+                    'is_unique'  => 'This phone number is already registered!',
+                    'min_length' => 'phone no should be exact 10 digit',
+                    'max_length' => 'phone no should be exact 10 digit',
+                ]
+            ]
         ];
 
         if (!$this->validate($rules)) {
-            
-            $errorMsg = $this->validator->getError('email');
-            
-            return redirect()->back()->withInput()->with('error_popup', $errorMsg);
-        }
-
-        if (!$this->validate($rules)) {
-            
-            $errorMsg = $this->validator->getError('name');
-            
-            return redirect()->back()->withInput()->with('error_popup', $errorMsg);
-        }
-
-        if (!$this->validate($rules)) {
-            
-            $errorMsg = $this->validator->getError('phone');
-            
-            return redirect()->back()->withInput()->with('error_popup', $errorMsg);
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
         $employee = new EmployeeModel();

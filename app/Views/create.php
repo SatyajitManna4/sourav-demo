@@ -12,8 +12,15 @@
             <div class="card-body p-4">
                 <h3 class="mb-4">Enter Employee Details</h3>
 
-                <?php if (session()->getFlashdata('error_popup')): ?>
-                    <div class="alert alert-danger"><?= esc(session()->getFlashdata('error_popup')) ?></div>
+                <?php $errors = session()->getFlashdata('errors') ?? []; ?>
+                <?php if (! empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= esc($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
                 <?php endif; ?>
 
                 <form action="<?= base_url('employee-store') ?>" method="post">
@@ -21,16 +28,25 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="text" class="form-control" name="name" value="<?= esc(old('name')) ?>" placeholder="Name" aria-label="Name" required>
+                            <input type="text" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>" name="name" value="<?= esc(old('name')) ?>" placeholder="Name" aria-label="Name" required>
+                            <?php if (isset($errors['name'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['name']) ?></div>
+                            <?php endif; ?>
                         </div>
                         <div class="col">
-                            <input type="email" class="form-control" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" aria-label="Email" required>
+                            <input type="email" class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" aria-label="Email" required>
+                            <?php if (isset($errors['email'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="tel" class="form-control" name="phone" value="<?= esc(old('phone')) ?>" placeholder="Phone No" aria-label="Phone No" maxlength="10" required>
+                            <input type="tel" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>" name="phone" value="<?= esc(old('phone')) ?>" placeholder="Phone No" aria-label="Phone No" maxlength="10" required>
+                            <?php if (isset($errors['phone'])): ?>
+                                <div class="invalid-feedback"><?= esc($errors['phone']) ?></div>
+                            <?php endif; ?>
                         </div>
                         <div class="col">
                             <input type="text" class="form-control" name="deignation" value="<?= esc(old('deignation')) ?>" placeholder="Designation" aria-label="Designation" required>
