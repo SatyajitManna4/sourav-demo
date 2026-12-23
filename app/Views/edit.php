@@ -28,13 +28,15 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="text" class="form-control" name="name" value="<?= esc($employee['name']) ?>" placeholder="Name" aria-label="Name" required>
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" class="form-control" name="name" value="<?= esc($employee['name']) ?>" placeholder="Enter full name" required>
                             <?php if (isset($errors['name'])): ?>
                                 <div class="invalid-feedback"><?= esc($errors['name']) ?></div>
                             <?php endif; ?>
                         </div>
                         <div class="col">
-                            <input type="email" class="form-control" name="email" value="<?= esc($employee['email']) ?>" placeholder="Email" aria-label="Email" required>
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" name="email" value="<?= esc($employee['email']) ?>" placeholder="Enter email address" required>
                             <?php if (isset($errors['email'])): ?>
                                 <div class="invalid-feedback"><?= esc($errors['email']) ?></div>
                             <?php endif; ?>
@@ -43,13 +45,15 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="tel" class="form-control" name="phone" value="<?= esc($employee['phone']) ?>" placeholder="Phone No" aria-label="Phone No" maxlength="10" required>
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" name="phone" value="<?= esc($employee['phone']) ?>" placeholder="Enter 10-digit phone number" maxlength="10" required>
                             <?php if (isset($errors['phone'])): ?>
                                 <div class="invalid-feedback"><?= esc($errors['phone']) ?></div>
                             <?php endif; ?>
                         </div>
                         <div class="col">
-                            <select name="deignation" class="form-select" aria-label="Access level">
+                            <label for="deignation" class="form-label">Designation</label>
+                            <select id="deignation" name="deignation" class="form-select" aria-label="Designation">
                                 <option value="Manager" <?= old('deigation') === 'manager' ? 'selected' : '' ?>>Manager</option>
                                 <option value="HR" <?= old('deignation') === 'HR' ? 'selected' : '' ?>>HR</option>
                                 <option value="Junior Developer" <?= old('deignation') === 'Junior Developer' ? 'selected' : '' ?>>Junior Developer</option>
@@ -65,10 +69,12 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col">
-                            <input type="number" min="0" step="any" inputmode="decimal" class="form-control" name="salary" value="<?= esc($employee['salary']) ?>" placeholder="Salary" aria-label="Salary" required>
+                            <label for="salary" class="form-label">Salary</label>
+                            <input type="number" id="salary" min="0" step="any" inputmode="decimal" class="form-control" name="salary" value="<?= esc($employee['salary']) ?>" placeholder="Enter salary" required>
                         </div>
                         <div class="col">
-                            <select name="access_level" class="form-select" aria-label="Access level">
+                            <label for="access_level" class="form-label">Access Level</label>
+                            <select id="access_level" name="access_level" class="form-select" aria-label="Access level">
                                 <option value="admin" <?= $employee['access_level'] === 'admin' ? 'selected' : '' ?>>Admin</option>
                                 <option value="manager" <?= $employee['access_level'] === 'manager' ? 'selected' : '' ?>>Manager</option>
                                 <option value="employee" <?= $employee['access_level'] === 'employee' ? 'selected' : '' ?>>Employee</option>
@@ -78,7 +84,8 @@
 
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
-                            <select name="status" class="form-select" aria-label="Status">
+                            <label for="status" class="form-label">Status</label>
+                            <select id="status" name="status" class="form-select" aria-label="Status">
                                 <option value="active" <?= $employee['status'] === 'active' ? 'selected' : '' ?>>Active</option>
                                 <option value="inactive" <?= $employee['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option>
                             </select>

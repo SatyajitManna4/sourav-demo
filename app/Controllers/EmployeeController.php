@@ -8,7 +8,7 @@ class EmployeeController extends BaseController
     public function data()
     {
         $employee = new EmployeeModel();
-        $data['employee1'] = $employee->findAll();
+        $data['employee1'] = $employee->orderBy('id', 'DESC')->findAll();
 
         return view('EmployeeView',$data);
     }
