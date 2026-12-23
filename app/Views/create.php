@@ -7,10 +7,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-    <div class="container mt-5" style="max-width: 700px;">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h3 class="mb-4">Enter Employee Details</h3>
+    <div class="container py-4 py-md-5" style="max-width: 720px;">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 px-3 px-sm-4">
+                <h1 class="h4 mb-0 fw-semibold">Enter Employee Details</h1>
+            </div>
+            <div class="card-body p-3 p-sm-4">
 
                 <?php $errors = session()->getFlashdata('errors') ?? []; ?>
                 <?php if (! empty($errors)): ?>
@@ -27,14 +29,14 @@
                     <?= csrf_field() ?>
 
                     <div class="row g-3 mb-3">
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="name" class="form-label">Name</label>
                             <input type="text" id="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>" name="name" value="<?= esc(old('name')) ?>" placeholder="Enter full name" required>
                             <?php if (isset($errors['name'])): ?>
                                 <div class="invalid-feedback"><?= esc($errors['name']) ?></div>
                             <?php endif; ?>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="email" class="form-label">Email</label>
                             <input type="email" id="email" class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>" name="email" value="<?= esc(old('email')) ?>" placeholder="Enter email address" required>
                             <?php if (isset($errors['email'])): ?>
@@ -44,7 +46,7 @@
                     </div>
 
                     <div class="row g-3 mb-3">
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="phone" class="form-label">Phone Number</label>
                             <input type="tel" id="phone" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>" name="phone" value="<?= esc(old('phone')) ?>" placeholder="Enter 10-digit phone number" maxlength="10" required>
                             <?php if (isset($errors['phone'])): ?>
@@ -52,7 +54,7 @@
                             <?php endif; ?>
                         </div>
         
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="deignation" class="form-label">Designation</label>
                             <select id="deignation" name="deignation" class="form-select" aria-label="Designation">
                                 <option value="Manager" <?= old('deigation') === 'manager' ? 'selected' : '' ?>>Manager</option>
@@ -69,11 +71,11 @@
                     </div>
 
                     <div class="row g-3 mb-3">
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="salary" class="form-label">Salary</label>
                             <input type="number" id="salary" class="form-control" min="0" step="any" inputmode="decimal" name="salary" value="<?= esc(old('salary')) ?>" placeholder="Enter salary" required>
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-md-6">
                             <label for="access_level" class="form-label">Access Level</label>
                             <select id="access_level" name="access_level" class="form-select" aria-label="Access level">
                                 <option value="admin" <?= old('access_level') === 'admin' ? 'selected' : '' ?>>Admin</option>
@@ -84,7 +86,7 @@
                     </div>
 
                     <div class="row g-3 mb-4">
-                        <div class="col-md-6">
+                        <div class="col-12 col-md-6">
                             <label for="status" class="form-label">Status</label>
                             <select id="status" name="status" class="form-select" aria-label="Status">
                                 <option value="active" <?= old('status') === 'active' ? 'selected' : '' ?>>Active</option>
@@ -93,9 +95,9 @@
                         </div>
                     </div>
 
-                    <div class="d-flex gap-2">
+                    <div class="d-flex flex-column flex-sm-row gap-2">
                         <button type="submit" class="btn btn-primary">Save Data</button>
-                        <a href="<?= base_url('employee') ?>" class="btn btn-secondary">Go Back</a>
+                        <a href="<?= base_url('employee') ?>" class="btn btn-outline-secondary">Go Back</a>
                     </div>
                 </form>
             </div>
